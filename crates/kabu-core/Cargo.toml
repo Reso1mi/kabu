@@ -1,0 +1,62 @@
+[package]
+name = "kabu-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+homepage.workspace = true
+repository.workspace = true
+
+[dependencies]
+# Alloy
+alloy.workspace = true
+alloy-chains.workspace = true
+alloy-consensus.workspace = true
+alloy-eips.workspace = true
+alloy-network.workspace = true
+alloy-primitives.workspace = true
+alloy-provider.workspace = true
+alloy-rpc-types.workspace = true
+alloy-rpc-types-eth.workspace = true
+alloy-sol-types.workspace = true
+
+# Reth
+reth.workspace = true
+reth-chain-state.workspace = true
+reth-ethereum-primitives.workspace = true
+reth-node-types.workspace = true
+reth-primitives.workspace = true
+reth-tasks.workspace = true
+revm.workspace = true
+
+# Async
+tokio.workspace = true
+futures.workspace = true
+futures-util.workspace = true
+async-trait.workspace = true
+
+# Serialization
+serde.workspace = true
+serde_json.workspace = true
+
+# Error handling
+eyre.workspace = true
+thiserror.workspace = true
+
+# Logging
+tracing.workspace = true
+
+# Utils
+lazy_static.workspace = true
+strum.workspace = true
+strum_macros.workspace = true
+hex.workspace = true
+chrono.workspace = true
+indexmap.workspace = true
+
+# Metrics (optional)
+influxdb = { workspace = true, optional = true }
+
+[features]
+default = []
+influxdb = ["dep:influxdb"]

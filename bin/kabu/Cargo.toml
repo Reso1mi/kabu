@@ -17,58 +17,17 @@ name = "kabu"
 path = "src/main.rs"
 
 [dependencies]
-kabu-node-reth-api = { workspace = true, optional = true }
-# broadcast
-kabu-broadcast-accounts = { workspace = true, optional = true }
-kabu-broadcast-broadcaster = { workspace = true }
-# core
-kabu-core-block-history = { workspace = true, optional = true }
-kabu-core-blockchain = { workspace = true, optional = true }
-kabu-core-components = { workspace = true, optional = true }
-kabu-core-config = { workspace = true, optional = true }
-kabu-core-mempool = { workspace = true, optional = true }
-kabu-core-node = { workspace = true }
-kabu-core-router = { workspace = true }
-# defi
-kabu-defi-abi = { workspace = true, optional = true }
-kabu-defi-address-book = { workspace = true, optional = true }
-kabu-defi-health-monitor = { workspace = true, optional = true }
-kabu-defi-market = { workspace = true, optional = true }
-kabu-defi-pools = { workspace = true, optional = true }
-kabu-defi-preloader = { workspace = true, optional = true }
-kabu-defi-price = { workspace = true, optional = true }
-kabu-defi-uniswap-v3-math = { workspace = true, optional = true }
-# evm
-kabu-evm-db = { workspace = true, optional = true }
-kabu-evm-utils = { workspace = true, optional = true }
-# execution
-kabu-execution-estimator = { workspace = true, optional = true }
-kabu-execution-multicaller = { workspace = true, optional = true }
-# metrics
-kabu-metrics = { workspace = true, optional = true }
-# node
-kabu-node-config = { workspace = true, optional = true }
-kabu-node-debug-provider = { workspace = true, optional = true }
-kabu-node-exex = { workspace = true, optional = true }
-kabu-node-json-rpc = { workspace = true, optional = true }
-# rpc
-kabu-rpc-handler = { workspace = true, optional = true }
-kabu-rpc-state = { workspace = true, optional = true }
-# storage
-kabu-storage-db = { workspace = true, optional = true }
-# strategy
-kabu-strategy-backrun = { workspace = true }
-kabu-strategy-merger = { workspace = true, optional = true }
-# types
-kabu-types-blockchain = { workspace = true, optional = true }
-kabu-types-entities = { workspace = true, optional = true }
-kabu-types-events = { workspace = true, optional = true }
-kabu-types-market = { workspace = true, optional = true }
-kabu-types-swap = { workspace = true, optional = true }
+# New simplified modules
+kabu-core = { workspace = true }
+kabu-defi = { workspace = true }
+kabu-execution = { workspace = true }
+kabu-strategy = { workspace = true }
+kabu-node = { workspace = true }
+kabu-storage = { workspace = true, optional = true }
 
 # Binary dependencies
 clap.workspace = true
-diesel_migrations.workspace = true
+diesel_migrations = { workspace = true, optional = true }
 eyre.workspace = true
 tokio.workspace = true
 tracing.workspace = true
@@ -86,120 +45,10 @@ reth-provider.workspace = true
 reth-storage-rpc-provider.workspace = true
 
 [features]
-default = ["full", "strategy-full"]
+default = ["full"]
 
-broadcast = []
-core = []
-defi = []
-evm = []
-execution = []
-metrics = ["dep:kabu-metrics"]
-node = []
-rpc = []
-storage = []
-strategy = []
-types = []
+# Feature flags
+storage = ["dep:kabu-storage", "dep:diesel_migrations"]
+metrics = ["kabu-core/influxdb", "kabu-defi/influxdb", "kabu-strategy/influxdb"]
 
-broadcast-accounts = ["broadcast", "dep:kabu-broadcast-accounts"]
-
-core-block-history = ["core", "dep:kabu-core-block-history"]
-core-blockchain = ["core", "dep:kabu-core-blockchain"]
-core-components = ["core", "dep:kabu-core-components"]
-core-config = ["core", "dep:kabu-core-config"]
-core-mempool = ["core", "dep:kabu-core-mempool"]
-
-defi-abi = ["defi", "dep:kabu-defi-abi"]
-defi-address-book = ["defi", "dep:kabu-defi-address-book"]
-defi-health-monitor = ["defi", "dep:kabu-defi-health-monitor"]
-defi-market = ["defi", "dep:kabu-defi-market"]
-defi-pools = ["defi", "dep:kabu-defi-pools"]
-defi-preloader = ["defi", "dep:kabu-defi-preloader"]
-defi-price = ["defi", "dep:kabu-defi-price"]
-defi-uniswap-v3-math = ["defi", "dep:kabu-defi-uniswap-v3-math"]
-
-evm-db = ["dep:kabu-evm-db", "evm"]
-evm-utils = ["dep:kabu-evm-utils", "evm"]
-
-execution-estimator = ["dep:kabu-execution-estimator", "execution"]
-execution-multicaller = ["dep:kabu-execution-multicaller", "execution"]
-
-node-config = ["dep:kabu-node-config", "node"]
-node-debug-provider = ["dep:kabu-node-debug-provider", "node"]
-node-exex = ["dep:kabu-node-exex", "node"]
-node-json-rpc = ["dep:kabu-node-json-rpc", "node"]
-node-reth-api = ["dep:kabu-node-reth-api", "node"]
-
-rpc-handler = ["dep:kabu-rpc-handler", "rpc"]
-rpc-state = ["dep:kabu-rpc-state", "rpc"]
-
-storage-db = ["dep:kabu-storage-db", "storage"]
-
-strategy-merger = ["dep:kabu-strategy-merger", "strategy"]
-
-types-blockchain = ["dep:kabu-types-blockchain", "types"]
-types-entities = ["dep:kabu-types-entities", "types"]
-types-events = ["dep:kabu-types-events", "types"]
-types-market = ["dep:kabu-types-market", "types"]
-types-swap = ["dep:kabu-types-swap", "types"]
-
-full = [
-  "broadcast-full",
-  "core-full",
-  "defi-full",
-  "evm-full",
-  "execution-full",
-  "metrics-full",
-  "node-full",
-  "rpc-full",
-  "storage-full",
-  "types-full",
-]
-
-full-json-rpc = [
-  "broadcast-full",
-  "core-full",
-  "defi-full",
-  "evm-full",
-  "execution-full",
-  "metrics-full",
-  "node-config",
-  "node-full",
-  "node-json-rpc",
-  "storage-full",
-  "types-full",
-]
-
-broadcast-full = ["broadcast-accounts"]
-core-full = ["core-block-history", "core-blockchain", "core-components", "core-config", "core-mempool"]
-full-exex = [
-  "broadcast-full",
-  "core-full",
-  "defi-full",
-  "evm-full",
-  "execution-full",
-  "metrics-full",
-  "node-config",
-  "node-exex",
-  "rpc-full",
-  "storage-full",
-  "types-full",
-]
-
-defi-full = [
-  "defi-abi",
-  "defi-address-book",
-  "defi-health-monitor",
-  "defi-market",
-  "defi-pools",
-  "defi-preloader",
-  "defi-price",
-  "defi-uniswap-v3-math",
-]
-evm-full = ["evm-db", "evm-utils"]
-execution-full = ["execution-estimator", "execution-multicaller"]
-metrics-full = ["metrics"]
-node-full = ["node-config", "node-debug-provider", "node-exex", "node-json-rpc", "node-reth-api"]
-rpc-full = ["rpc-handler", "rpc-state"]
-storage-full = ["storage-db"]
-strategy-full = ["strategy-merger"]
-types-full = ["types-blockchain", "types-entities", "types-events", "types-market", "types-swap"]
+full = ["storage", "metrics"]

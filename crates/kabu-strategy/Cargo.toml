@@ -1,0 +1,56 @@
+[package]
+name = "kabu-strategy"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+homepage.workspace = true
+repository.workspace = true
+
+[dependencies]
+# Internal
+kabu-core = { path = "../kabu-core" }
+kabu-defi = { path = "../kabu-defi" }
+kabu-execution = { path = "../kabu-execution" }
+
+# Alloy
+alloy.workspace = true
+alloy-network.workspace = true
+alloy-primitives.workspace = true
+alloy-provider.workspace = true
+alloy-rpc-types.workspace = true
+alloy-sol-types.workspace = true
+
+# Reth
+reth.workspace = true
+reth-ethereum-primitives.workspace = true
+reth-node-types.workspace = true
+reth-tasks.workspace = true
+revm.workspace = true
+
+# Async
+tokio.workspace = true
+futures.workspace = true
+
+# Serialization
+serde.workspace = true
+serde_json.workspace = true
+
+# Error handling
+eyre.workspace = true
+thiserror.workspace = true
+
+# Logging
+tracing.workspace = true
+
+# Utils
+lazy_static.workspace = true
+rayon.workspace = true
+num_cpus.workspace = true
+
+# Metrics (optional)
+influxdb = { workspace = true, optional = true }
+
+[features]
+default = []
+influxdb = ["dep:influxdb", "kabu-core/influxdb", "kabu-defi/influxdb"]

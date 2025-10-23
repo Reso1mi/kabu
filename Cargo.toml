@@ -1,45 +1,14 @@
 [workspace]
-default-members = ["bin/kabu", "bin/keys", "testing/backtest-runner"]
+default-members = ["bin/kabu", "bin/keys"]
 members = [
   "bin/kabu",
   "bin/keys",
-  "crates/broadcast/accounts",
-  "crates/broadcast/broadcaster",
-  "crates/core/block-history",
-  "crates/core/blockchain",
-  "crates/core/components",
-  "crates/core/config",
-  "crates/core/mempool",
-  "crates/core/node",
-  "crates/core/router",
-  "crates/defi/abi",
-  "crates/defi/address-book",
-  "crates/defi/health-monitor",
-  "crates/defi/market",
-  "crates/defi/pools",
-  "crates/defi/preloader",
-  "crates/defi/price",
-  "crates/defi/uniswap-v3-math",
-  "crates/evm/db",
-  "crates/evm/utils",
-  "crates/execution/estimator",
-  "crates/execution/multicaller",
-  "crates/metrics",
-  "crates/node/debug-provider",
-  "crates/node/exex",
-  "crates/node/json-rpc",
-  "crates/node/node-config",
-  "crates/node/reth-api",
-  "crates/rpc/handler",
-  "crates/rpc/state",
-  "crates/storage/db",
-  "crates/strategy/backrun",
-  "crates/strategy/merger",
-  "crates/types/blockchain",
-  "crates/types/entities",
-  "crates/types/events",
-  "crates/types/market",
-  "crates/types/swap",
+  "crates/kabu-core",
+  "crates/kabu-defi",
+  "crates/kabu-execution",
+  "crates/kabu-strategy",
+  "crates/kabu-node",
+  "crates/kabu-storage",
   "testing/backtest-runner",
 ]
 resolver = "2"
@@ -54,56 +23,16 @@ rust-version = "1.89"
 version = "0.6.0"
 
 [workspace.dependencies]
-# broadcast
-kabu-broadcast-accounts = { path = "crates/broadcast/accounts" }
-kabu-broadcast-broadcaster = { path = "crates/broadcast/broadcaster" }
-# core
-kabu-core-block-history = { path = "crates/core/block-history" }
-kabu-core-blockchain = { path = "crates/core/blockchain" }
-kabu-core-components = { path = "crates/core/components" }
-kabu-core-config = { path = "crates/core/config" }
-kabu-core-mempool = { path = "crates/core/mempool" }
-kabu-core-node = { path = "crates/core/node" }
-kabu-core-router = { path = "crates/core/router" }
-# defi
-kabu-defi-abi = { path = "crates/defi/abi" }
-kabu-defi-address-book = { path = "crates/defi/address-book" }
-kabu-defi-health-monitor = { path = "crates/defi/health-monitor" }
-kabu-defi-market = { path = "crates/defi/market" }
-kabu-defi-pools = { path = "crates/defi/pools" }
-kabu-defi-preloader = { path = "crates/defi/preloader" }
-kabu-defi-price = { path = "crates/defi/price" }
-kabu-defi-uniswap-v3-math = { path = "crates/defi/uniswap-v3-math" }
-# evm
-kabu-evm-db = { path = "crates/evm/db" }
-kabu-evm-utils = { path = "crates/evm/utils" }
-# execution
-kabu-execution-estimator = { path = "crates/execution/estimator" }
-kabu-execution-multicaller = { path = "crates/execution/multicaller" }
+# Simplified modules
+kabu-core = { path = "crates/kabu-core" }
+kabu-defi = { path = "crates/kabu-defi" }
+kabu-execution = { path = "crates/kabu-execution" }
+kabu-strategy = { path = "crates/kabu-strategy" }
+kabu-node = { path = "crates/kabu-node" }
+kabu-storage = { path = "crates/kabu-storage" }
+
 # loom
 kabu = { path = "bin/kabu" }
-# metrics
-kabu-metrics = { path = "crates/metrics" }
-# node
-kabu-node-config = { path = "crates/node/node-config" }
-kabu-node-debug-provider = { path = "crates/node/debug-provider" }
-kabu-node-exex = { path = "crates/node/exex" }
-kabu-node-json-rpc = { path = "crates/node/json-rpc" }
-kabu-node-reth-api = { path = "crates/node/reth-api" }
-# rpc
-kabu-rpc-handler = { path = "crates/rpc/handler" }
-kabu-rpc-state = { path = "crates/rpc/state" }
-# storage
-kabu-storage-db = { path = "crates/storage/db" }
-# strategy
-kabu-strategy-backrun = { path = "crates/strategy/backrun" }
-kabu-strategy-merger = { path = "crates/strategy/merger" }
-# types
-kabu-types-blockchain = { path = "crates/types/blockchain" }
-kabu-types-entities = { path = "crates/types/entities" }
-kabu-types-events = { path = "crates/types/events" }
-kabu-types-market = { path = "crates/types/market" }
-kabu-types-swap = { path = "crates/types/swap" }
 
 # logging
 dotenvy = "0.15"

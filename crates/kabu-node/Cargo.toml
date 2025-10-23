@@ -1,0 +1,84 @@
+[package]
+name = "kabu-node"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+homepage.workspace = true
+repository.workspace = true
+
+[dependencies]
+# Internal
+kabu-core = { path = "../kabu-core" }
+kabu-execution = { path = "../kabu-execution" }
+
+# Alloy
+alloy.workspace = true
+alloy-network.workspace = true
+alloy-primitives.workspace = true
+alloy-provider.workspace = true
+alloy-pubsub.workspace = true
+alloy-rpc-client.workspace = true
+alloy-rpc-types.workspace = true
+alloy-rpc-types-eth.workspace = true
+alloy-rpc-types-mev.workspace = true
+alloy-rpc-types-trace.workspace = true
+alloy-signer.workspace = true
+alloy-signer-local.workspace = true
+alloy-sol-types.workspace = true
+alloy-transport.workspace = true
+
+# Reth
+reth.workspace = true
+reth-chain-state.workspace = true
+reth-ethereum-primitives.workspace = true
+reth-node-ethereum.workspace = true
+reth-node-types.workspace = true
+reth-primitives.workspace = true
+reth-provider.workspace = true
+reth-rpc-convert.workspace = true
+reth-rpc-eth-types.workspace = true
+reth-storage-rpc-provider.workspace = true
+reth-tasks.workspace = true
+reth-transaction-pool.workspace = true
+revm.workspace = true
+
+# Async
+tokio.workspace = true
+futures.workspace = true
+futures-util.workspace = true
+async-trait.workspace = true
+
+# Serialization
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+
+# Error handling
+eyre.workspace = true
+thiserror.workspace = true
+
+# Logging
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+# Crypto
+aes.workspace = true
+aes-gcm.workspace = true
+k256.workspace = true
+pbkdf2.workspace = true
+rand.workspace = true
+sha2.workspace = true
+
+# Web
+axum.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+utoipa.workspace = true
+utoipa-swagger-ui.workspace = true
+reqwest.workspace = true
+
+# Utils
+lazy_static.workspace = true
+hex.workspace = true
+url.workspace = true

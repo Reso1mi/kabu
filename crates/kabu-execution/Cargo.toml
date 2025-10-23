@@ -1,0 +1,54 @@
+[package]
+name = "kabu-execution"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+homepage.workspace = true
+repository.workspace = true
+
+[dependencies]
+# Internal
+kabu-core = { path = "../kabu-core" }
+
+# Alloy
+alloy.workspace = true
+alloy-evm.workspace = true
+alloy-network.workspace = true
+alloy-primitives.workspace = true
+alloy-provider.workspace = true
+alloy-rpc-types.workspace = true
+alloy-rpc-types-trace.workspace = true
+alloy-sol-types.workspace = true
+
+# Reth
+reth.workspace = true
+reth-db.workspace = true
+reth-db-api.workspace = true
+reth-ethereum-primitives.workspace = true
+reth-evm.workspace = true
+reth-node-types.workspace = true
+reth-primitives.workspace = true
+reth-provider.workspace = true
+reth-revm.workspace = true
+reth-storage-api.workspace = true
+revm.workspace = true
+
+# Async
+tokio.workspace = true
+futures.workspace = true
+
+# Serialization
+serde.workspace = true
+serde_json.workspace = true
+
+# Error handling
+eyre.workspace = true
+thiserror.workspace = true
+
+# Logging
+tracing.workspace = true
+
+# Utils
+lazy_static.workspace = true
+hex.workspace = true
